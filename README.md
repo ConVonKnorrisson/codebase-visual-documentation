@@ -41,6 +41,23 @@ The workflow uses local files and terminal commands. Your editor's model provide
 
 For multi-root workspaces, name the authorised checkouts and the common parent directory. Start with one domain and expand after checking its boundaries. Open Markdown Preview in VS Code to inspect the resulting pages and adjacent SVGs.
 
+## Build a handbook across many repositories
+
+A useful handbook helps a reader find the owner, understand a handoff, diagnose a failure and verify a change. Start with one real journey. Compare alternative visual forms before applying a template across repositories.
+
+> Use $codebase-visual-documentation across these 60 repositories. Exclude Mermaid. Pilot one ordering journey, compare normal and delayed delivery, and link each claim to code. Review the visual mix across domains before generating the remaining pages.
+
+Use the [handbook playbook](references/handbook.md) and [example visual plan](assets/visual-plan.json). The example combines a D2 context map, Markdown actor timeline, Excalidraw comparison, Graphviz impact view and a diagnostic matrix. Adapt the choices to the evidence. A user exclusion applies across the whole job, including fallbacks.
+
+Copy the plan into your handbook directory and replace the fictional rows. Run these read-only checks from that directory before scaling up and again after rendering.
+
+```sh
+python3 "$S/scripts/visual_review.py" visual-plan.json
+python3 "$S/scripts/visual_review.py" visual-plan.json --check-files
+```
+
+The report flags repeated forms, overused tools and excluded renderers. A single format can be appropriate for a homogeneous reference set. Review the reader tasks before changing a figure.
+
 ## Choose a visual
 
 | Reader question | Tool | Setup |

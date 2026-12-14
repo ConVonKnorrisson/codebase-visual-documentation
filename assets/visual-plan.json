@@ -1,0 +1,55 @@
+{
+  "excluded": ["mermaid"],
+  "visuals": [
+    {
+      "domain": "Platform",
+      "question": "Who accepts the order?",
+      "purpose": "ownership",
+      "form": "context map",
+      "tool": "d2",
+      "why": "Show boundaries without suggesting a delivery order.",
+      "source": "overview.d2",
+      "output": "overview.svg"
+    },
+    {
+      "domain": "Orders",
+      "question": "What does acknowledgement prove?",
+      "purpose": "execution",
+      "form": "actor timeline",
+      "tool": "markdown",
+      "why": "Rows expose the gap between acceptance and delivery without scripting.",
+      "source": "handoff.md",
+      "output": "handoff.md"
+    },
+    {
+      "domain": "Orders",
+      "question": "What remains pending during a delayed delivery?",
+      "purpose": "failure",
+      "form": "before and after",
+      "tool": "excalidraw",
+      "why": "Hold the actors still and change only the message and shipment state.",
+      "source": "handoff.excalidraw",
+      "output": "handoff.svg"
+    },
+    {
+      "domain": "Messaging",
+      "question": "Which consumers need a schema review?",
+      "purpose": "change impact",
+      "form": "reverse dependencies",
+      "tool": "graphviz",
+      "why": "Trace verified import edges back to affected consumers.",
+      "source": "consumers.dot",
+      "output": "consumers.svg"
+    },
+    {
+      "domain": "Fulfilment",
+      "question": "Which test distinguishes a delayed order from a rejected one?",
+      "purpose": "diagnosis",
+      "form": "decision matrix",
+      "tool": "markdown",
+      "why": "Pair each symptom with a discriminating check and test.",
+      "source": "recovery.md",
+      "output": "recovery.md"
+    }
+  ]
+}

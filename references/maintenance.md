@@ -1,5 +1,7 @@
 # Review an atlas
 
+Review the [handbook mix](handbook.md) alongside evidence freshness. Keep the visual plan current after each batch. Check declared tools against editable files and inline diagrams. A clean fingerprint does not establish that a figure teaches the right lesson.
+
 Keep atlas.json at a trusted common workspace root. Use stable IDs and relative roots for authorised checkouts and documentation. For disjoint workspaces use separate manifests and link their published contract evidence. Start from [the manifest](../assets/atlas.json), [edge register](../assets/edges.csv) and [example page](../assets/page.md). Replace all fictional content. Store a separate inventory with revisions, owners, domain, coverage and last review evidence. Avoid placing volatile timestamps or repository HEAD in shared metadata, which would flag unrelated changes.
 
 - Each view names the concrete evidence it consumes in inputs and its page, editable source, accessible alternatives and exports in outputs. File references use repo-id:relative/path. Include relevant tests, lockfiles, routing and schemas. Use bounded globs like src/routes/*.ts for new matching files. Each pattern must match a file. Recursive **, parent traversal and symlinks are unsupported. Exclude private data, generated caches, the manifest and its review file.
