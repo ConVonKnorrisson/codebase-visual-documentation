@@ -8,7 +8,7 @@
   "views": {
     "handoff": {
       "inputs": ["orders:src/publish.py","shipping:src/receive.py","orders:contracts/*.json","docs:edges.csv"],
-      "outputs": ["docs:handoff.md","docs:handoff.mmd","docs:handoff.svg"]
+      "outputs": ["docs:handoff.md","docs:handoff.excalidraw","docs:handoff.svg"]
     },
     "overview": {
       "depends": ["handoff"],
