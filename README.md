@@ -1,90 +1,78 @@
 # Codebase Visual Documentation
 
-A local Agent Skill for VS Code GitHub Copilot and Codex for building a linked engineering handbook across 10–100 repositories. Start with one cross-domain journey and expand the atlas as coverage improves. The skill has no MCP dependency. It ships no dependency installer, bootstrap command or automatic downloads.
+Build a visual engineering handbook for one codebase or a collection of 10–100 related repositories. Start with a reader's question, trace the answer to source, and keep the editable diagrams alongside the pages they explain.
 
-## VS Code and GitHub Copilot
+[Dependency guide and upstream links](references/dependencies.md) · [Visual conventions](references/visual-guide.md) · [Maintenance workflow](references/maintenance.md) · [Skill instructions](SKILL.md)
 
-Use the personal folder `~/.copilot/skills/codebase-visual-documentation/` or the project folder `.github/skills/codebase-visual-documentation/`. Copy the skill files including scripts, assets, references and npm manifests. The agents/openai.yaml file is optional in VS Code. Use a trusted workspace and open Copilot Chat in Agent mode. Type `/codebase-visual-documentation` and add your request. If missing, reload the window and inspect Agent Customizations for discovery issues. See the [VS Code skill reference](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference).
+**Start with Python 3.10+ and a local checkout.** Illustrastra is included. The maintenance checker and bundled illustration tools use the Python standard library. Add a renderer only when a page needs it. No MCP server, Docker, dependency installer or background watcher is required.
 
-For example, try `/codebase-visual-documentation Trace how an edit reaches storage. Save a Markdown walkthrough and accessible SVGs. Do not modify application code.`
+## Install the skill
 
-Open the resulting Markdown file in Markdown Preview. Keep SVGs beside it so the guide works without a diagram extension. For multi-root projects specify the common workspace directory and the authorised checkout names. Run commands from that directory with S set to the absolute skill directory. Use terminal access for local tools. No MCP integration is required. Your editor's model provider and privacy settings still apply.
+Choose one destination for your editor. Use a fresh directory. These examples use a POSIX shell and Git. Alternatively, extract the repository archive into the same location. Keep `SKILL.md`, `scripts/`, `assets/`, `references/`, `bundled/` and the npm manifests together.
 
-## Try it in Codex
+| Editor | Personal installation | Project installation | Invoke |
+|---|---|---|---|
+| VS Code with GitHub Copilot | `~/.copilot/skills/codebase-visual-documentation` | `.github/skills/codebase-visual-documentation` | `/codebase-visual-documentation` |
+| Codex | `~/.codex/skills/codebase-visual-documentation` | `.agents/skills/codebase-visual-documentation` | `$codebase-visual-documentation` |
 
-> Use $codebase-visual-documentation to inventory the named checkouts in this workspace. Trace one order from submission to fulfilment. Write a domain map, a linked execution trace and a source-backed explanation for a new engineer. Keep unresolved links explicit.
-
-> Use $codebase-visual-documentation to audit atlas.json after the billing API changed. Report stale pages and missing evidence without writing review state.
-
-> Use $codebase-visual-documentation to refresh the affected views, preserve manual edits and verify the reading path from the overview to the handler.
-
-Read [the workflow](SKILL.md), [visual conventions](references/visual-guide.md), [local graph queries](references/memory.md) and [maintenance instructions](references/maintenance.md). The sample manifest assumes orders, shipping and docs are siblings. Adapt it to your workspace before using it. The helper checks registered files only. The agent performs the interpretation and page edits when requested.
-
-## Manual setup on another machine
-
-For Codex copy this folder into ~/.codex/skills as codebase-visual-documentation. Use a fresh destination and omit node_modules. Restart the Codex session if discovery is stale. The examples below assume a POSIX shell. Resolve paths to your own installation. Review upstream packages before installing. Only install the routes you need. The maintenance checker needs Python 3.10+ and its standard library. Local source work uses Git and optionally ripgrep. Use Node 24+ for the JS routes. No Docker, account credentials, MCP configuration or hosted rendering is required.
-
-~~~sh
+```sh
+# Choose the destination before cloning.
 S="$HOME/.copilot/skills/codebase-visual-documentation"
-# For Codex or a project installation set S to that skill folder instead.
+# For Codex instead, use the following assignment.
+# S="${CODEX_HOME:-$HOME/.codex}/skills/codebase-visual-documentation"
+
+git clone https://github.com/ConVonKnorrisson/codebase-visual-documentation.git "$S"
 python3 --version
-node --version
-git --version
-~~~
+```
 
-For graph-assisted discovery put the standalone [Codebase Memory executable](https://github.com/DeusData/codebase-memory-mcp) on PATH. Use an upstream release for your CPU and OS with one-shot CLI support. The tested version is 0.13.0. Skip its client installation and server setup. If unavailable, use source inspection. Check the binary with the following commands.
+If you already have a checkout, set `S` to its absolute path for the commands below. In VS Code, open a trusted workspace and use Copilot Chat in Agent mode. If the command is missing, check Agent Customizations and reload the window. In Codex, start a new session if discovery is stale. See the [VS Code Agent Skills reference](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) and [Codex skills guide](https://learn.chatgpt.com/docs/build-skills).
 
-~~~sh
-codebase-memory-mcp cli --help
-python3 "$S/scripts/memory.py" /absolute/checkout index_status
-~~~
+The workflow uses local files and terminal commands. Your editor's model provider and privacy settings still apply. Review external packages before installing them. During documentation runs the skill avoids hosted renderers and automatic downloads.
 
-## Visual tools
+## Try one journey
 
-The nine routes are independent. Place specialist skill folders under the same user skills directory. Preserve references, templates, scripts and licences. Recreate virtual environments locally. Use the corresponding project repositories or your existing copies. Commands below are manual setup examples, never run by this skill.
+**Copilot**
 
-| Tool | Local setup and verification |
-|---|---|
-| D2 | Use d2-diagrams and the [D2 release](https://github.com/d2lang/d2/releases) executable on PATH or in the skill's bin directory. Check d2 --version. |
-| Mermaid | Use mermaid-diagrams, local Chrome or Chromium and @mermaid-js/mermaid-cli. Set PUPPETEER_EXECUTABLE_PATH for an existing browser. Verify mmdc --version. |
-| Graphviz | Install Graphviz with dot on PATH or use the graphviz skill's render.mjs with @viz-js/viz. Check dot -V or render a small DOT graph. |
-| Excalidraw | Use excalidraw-diagram to author JSON. The installed local export uses Python Playwright, Chrome and a bundled Excalidraw library. For a new installation use an offline Excalidraw editor or bundle @excalidraw/excalidraw locally. Verify the HTML contains no remote imports before exporting. |
-| Vega-Lite | Install the Node libraries in this folder using the commands below. No specialist server is used. |
-| Illustrastra | Fully included under [bundled/illustrastra](bundled/illustrastra/GUIDE.md). Keep this directory when copying. No separate installation needed. |
-| Visualize | Use the visualize project with its source, examples and lockfile. Install with pnpm install --frozen-lockfile from that directory. Use local Chrome and silent examples. Skip narration and online features. |
-| Isogram | Copy isogram with assets, scripts and examples. Run python3 scripts/build.py --help in its folder. Local Playwright and Chromium are optional for headless export. |
-| Manim | Use manimce-best-practices. Install Python 3.12, Cairo, Pango, pkg-config and FFmpeg for your platform, then create a private environment as below. LaTeX and dvisvgm are optional for MathTex. |
+> /codebase-visual-documentation Trace how an edit reaches storage. Save a Markdown walkthrough and accessible SVGs. Show what happens when a write fails. Do not modify application code.
 
-~~~sh
-# Vega-Lite, from the installed skill directory
-cd "$S"
-npm install --ignore-scripts --no-audit --no-fund
-# Mermaid, when the skill does not already have a local CLI
-npm install --prefix "$S/../mermaid-diagrams" --ignore-scripts @mermaid-js/mermaid-cli
-# Manim, on a fresh installation
-python3.12 -m venv "$S/../manimce-best-practices/.venv"
-"$S/../manimce-best-practices/.venv/bin/python" -m pip install manim
-~~~
+**Codex**
 
-For reproducibility retain the npm lockfile and use npm ci --ignore-scripts on subsequent clean installations. Installation may require package registry access. Documentation runs use preinstalled tools only.
+> Use $codebase-visual-documentation to trace an order from submission to fulfilment across orders and shipping. Write the handbook in docs. Link both ends of the handoff to source and mark any unverified steps.
 
-## Included Illustrastra
+For multi-root workspaces, name the authorised checkouts and the common parent directory. Start with one domain and expand after checking its boundaries. Open Markdown Preview in VS Code to inspect the resulting pages and adjacent SVGs.
 
-The bundled Python package, runner, three examples, geometry and output guides, tests and UI metadata travel with this skill. The original skill instructions are named GUIDE.md to prevent duplicate skill discovery. Use a trusted scene and write to an authorised project directory.
+## Choose a visual
 
-~~~sh
+| Reader question | Tool | Setup |
+|---|---|---|
+| Which service owns this operation? | D2 | [Architecture maps](references/dependencies.md#d2) |
+| What happens next if it fails? | Mermaid | [Sequences and state machines](references/dependencies.md#mermaid) |
+| Which modules depend on this one? | Graphviz | [Dependency graphs](references/dependencies.md#graphviz) |
+| How should I think about this design? | Excalidraw | [Editable sketches](references/dependencies.md#excalidraw) |
+| How do these measurements compare? | Vega-Lite | [Charts from local data](references/dependencies.md#vega-lite) |
+| How do these layers fit together? | Illustrastra | [Bundled technical illustrations](references/dependencies.md#illustrastra) |
+| What changes when I vary an input? | Visualize | [Interactive explanations](references/dependencies.md#visualize) |
+| How does work move through the queue? | Isogram | [Animated pipelines](references/dependencies.md#isogram) |
+| Why does this calculation work? | Manim | [Mathematical animation](references/dependencies.md#manim) |
+
+The [dependency guide](references/dependencies.md) links the engines, companion skills and supporting libraries separately. When a tool is unavailable, use the [static alternatives](references/visual-guide.md).
+
+## Verify a fresh installation
+
+Run from an authorised output directory. This example needs only Python and the files in this repository.
+
+```sh
 I="$S/bundled/illustrastra"
 PYTHONPATH="$I/scripts" python3 -B -m unittest discover -s "$I/tests"
 python3 -B "$I/scripts/draw.py" "$I/examples/fold.py" -o fold.svg
-~~~
+```
 
-## Local verification
+Open `fold.svg` to inspect the result. Only run trusted Python scenes.
 
-Use a trusted inline-data Vega-Lite JSON file and a new output path. The chart helper rejects URLs, links and image marks. Prefer aggregated values. It is not a sandbox for untrusted code. The examples never publish documents.
+## Keep pages current
 
-~~~sh
-node "$S/scripts/chart.mjs" "$S/assets/counts.vl.json" counts.svg
-python3 "$S/scripts/impact.py" atlas.json
-~~~
+1. Copy [the example manifest](assets/atlas.json) to the common parent of your authorised checkouts. Replace the example roots, evidence paths, outputs and dependencies. The example assumes sibling folders named `orders`, `shipping` and `docs`.
+2. From that parent directory run `python3 "$S/scripts/impact.py" atlas.json`. This is a read-only check. Exit 0 means no pending fingerprint changes, 1 means review is pending and 2 means the check could not complete.
+3. Ask the agent to inspect the affected paths, refresh diagrams and preserve manual edits. Review the results before recording individual view IDs with `--review`. Keep the resulting review file with the manifest.
 
-For missing dependencies use the fallback in the visual guide. Test a static export in the target handbook before relying on interactivity. For a portable checkout retain editable sources and static alternatives, not absolute workstation paths.
+The checker tracks registered files and downstream views. It cannot discover every new dependency or validate the meaning of a diagram. See [maintenance and CI](references/maintenance.md), [local graph queries](references/memory.md), the [relationship register](assets/edges.csv) and the [example page](assets/page.md).
