@@ -1,0 +1,1 @@
+{"description":"Synthetic count of services by domain","data":{"values":[{"domain":"Orders","services":4},{"domain":"Shipping","services":2}]},"mark":{"type":"bar","color":"#3568A8"},"encoding":{"x":{"field":"domain","type":"nominal","axis":{"labelAngle":0}},"y":{"field":"services","type":"quantitative","axis":{"tickMinStep":1}}}}

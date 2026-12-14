@@ -1,0 +1,19 @@
+{
+  "style": "handbook-v1",
+  "repos": {
+    "orders": {"root":"orders","domain":"Commerce"},
+    "shipping": {"root":"shipping","domain":"Fulfilment"},
+    "docs": {"root":"docs","domain":"Atlas"}
+  },
+  "views": {
+    "handoff": {
+      "inputs": ["orders:src/publish.py","shipping:src/receive.py","orders:contracts/*.json","docs:edges.csv"],
+      "outputs": ["docs:handoff.md","docs:handoff.mmd","docs:handoff.svg"]
+    },
+    "overview": {
+      "depends": ["handoff"],
+      "inputs": ["docs:glossary.md"],
+      "outputs": ["docs:index.md","docs:overview.d2","docs:overview.svg"]
+    }
+  }
+}

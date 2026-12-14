@@ -1,0 +1,5 @@
+{
+  "name": "codebase-visual-documentation",
+  "private": true,
+  "dependencies": {"vega": "6.2.0", "vega-lite": "6.4.2"}
+}

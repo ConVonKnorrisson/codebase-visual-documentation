@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codebase Visual Documentation"
+  short_description: "Create and maintain visual guides across repositories"
+  default_prompt: "Use $codebase-visual-documentation to map these repositories and update their visual guides from verified source evidence."

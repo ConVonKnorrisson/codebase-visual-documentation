@@ -1,0 +1,4 @@
+interface:
+  display_name: "Illustrastra"
+  short_description: "Draw original illustrations from curves and joined 3D parts"
+  default_prompt: "Use $illustrastra to create an original procedural illustration and deliver its editable Python source and a rendered preview."
